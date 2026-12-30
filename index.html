@@ -77,6 +77,65 @@ nav a:hover {
     color: #82c900;
 }
 
+
+/* DROPDOWN MEN & WOMEN */
+
+nav .dropdown {
+    position: relative;
+}
+
+nav .dropdown > a {
+    display: block;
+    padding: 10px 0;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -15px;
+    min-width: 170px;
+    background: white;
+    border: 1px solid #eee;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    z-index: 1000;
+    padding: 10px 0;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 13px 18px;
+    color: black;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.dropdown-menu a:hover {
+    background: #f4f4f4;
+    color: #82c900;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+    display: block;
+}
+
+/* MOBILE DROPDOWN */
+@media(max-width: 750px) {
+    nav .dropdown {
+        width: 100%;
+    }
+
+    .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid #a8ff00;
+        margin: 5px 0 10px 10px;
+    }
+}
+
+
 .cart {
     font-weight: bold;
     font-size: 13px;
@@ -489,14 +548,38 @@ footer .logo {
 <header>
     <div class="logo"><span>///premiomodder</span>nftlss.co</div>
 
-    <nav>
-        <a href="#home">HOME</a>
-        <a href="#shop">SHOP ALL</a>
-        <a href="#men">MEN</a>
-        <a href="#women">WOMEN</a>
-        <a href="#about">ABOUT US</a>
-        <a href="collections-premio-modder">Older Collections</a>
-    </nav>
+    
+    
+
+<nav>
+    <a href="#home">HOME</a>
+    <a href="#shop">SHOP ALL</a>
+
+    <!-- MEN DROPDOWN -->
+    <div class="dropdown">
+        <a href="#men">MEN ▾</a>
+        <div class="dropdown-menu">
+            <a href="#men-shirts">SHIRTS</a>
+            <a href="#men-pants">PANTS</a>
+            <a href="#men-accessories">ACCESSORIES</a>
+        </div>
+    </div>
+
+    <!-- WOMEN DROPDOWN -->
+    <div class="dropdown">
+        <a href="#women">WOMEN ▾</a>
+        <div class="dropdown-menu">
+            <a href="#women-shirts">SHIRTS</a>
+            <a href="#women-pants">PANTS</a>
+            <a href="#women-accessories">ACCESSORIES</a>
+        </div>
+    </div>
+
+    <a href="#about">ABOUT US</a>
+    <a href="collections-premio-modder">OLDER COLLECTIONS</a>
+</nav>
+
+    
 
     <div class="cart">
         BAG (<span id="cart-count">0</span>)
@@ -720,4 +803,3 @@ function addToBag() {
 
 </body>
 </html>
-
