@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="https://i.imghippo.com/files/kDjn8691xk.png">
+
+<title>PREMIO MODDER | Men's Tops Collection</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: teal;
+    --black: #080808;
+    --grey: #f4f4f4;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--black);
+    background: white;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement {
+    background: var(--black);
+    color: white;
+    text-align: center;
+    padding: 11px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* HEADER */
+
+header {
+    min-height: 85px;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -2px;
+    text-decoration: none;
+    color: black;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    color: #82c900;
+}
+
+/* DROPDOWNS */
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -15px;
+    min-width: 170px;
+    background: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    z-index: 100;
+    padding: 10px 0;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 13px 18px;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+    display: block;
+}
+
+.cart {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 440px;
+    background: #e9e9e9;
+    display: flex;
+    align-items: center;
+    padding: 60px 7%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 550px;
+    z-index: 2;
+}
+
+.hero small {
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 8vw, 100px);
+    line-height: .9;
+    font-weight: 900;
+    font-style: italic;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: #8bd900;
+}
+
+.hero p {
+    max-width: 390px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.hero-image {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 48%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--green);
+    color: black;
+    padding: 16px 25px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+/* COLLECTION INTRO */
+
+.intro {
+    padding: 55px 6% 20px;
+}
+
+.intro h2 {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.intro p {
+    color: #666;
+    margin-top: 12px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 25px 6%;
+}
+
+.filters button {
+    padding: 11px 20px;
+    background: white;
+    border: 1px solid black;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: var(--green);
+    border-color: var(--green);
+}
+
+/* PRODUCTS */
+
+.section {
+    padding: 20px 6% 75px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product {
+    min-width: 0;
+}
+
+.product-image {
+    height: 310px;
+    background: #f1f1f1;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.product:hover img {
+    transform: scale(1.05);
+}
+
+.tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--green);
+    padding: 7px 10px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.product h3 {
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.product p {
+    color: #666;
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.price {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.add-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    background: white;
+    border: 1px solid black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-button:hover {
+    background: black;
+    color: white;
+}
+
+/* SOLD OUT */
+
+.sold-out img {
+    filter: grayscale(100%);
+    opacity: .55;
+}
+
+.sold-out .tag {
+    background: black;
+    color: white;
+}
+
+.sold-out .add-button {
+    background: #eee;
+    color: #777;
+    border-color: #ddd;
+    cursor: not-allowed;
+}
+
+/* BRAND */
+
+.brand {
+    background: var(--black);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.brand h2 {
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 900;
+    font-style: italic;
+}
+
+.brand span {
+    color: var(--green);
+}
+
+.brand p {
+    max-width: 520px;
+    margin: 20px auto;
+    color: #ccc;
+    line-height: 1.8;
+}
+
+/* NEWSLETTER */
+
+.newsletter {
+    padding: 65px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.newsletter h2 {
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.newsletter p {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.newsletter form {
+    display: flex;
+    max-width: 450px;
+    width: 100%;
+}
+
+.newsletter input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid black;
+}
+
+.newsletter button {
+    background:  red :
+    border: none;
+    padding: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--black);
+    color: white;
+    padding: 45px 6%;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+footer h3 {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+footer a:hover {
+    color: var(--green);
+}
+
+.copyright {
+    border-top: 1px solid #444;
+    margin-top: 40px;
+    padding-top: 20px;
+    color: #aaa;
+    font-size: 11px;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+    header {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        border-left: 2px solid var(--green);
+    }
+
+    .hero {
+        min-height: 550px;
+        align-items: flex-start;
+        padding-top: 50px;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 50%;
+        top: auto;
+        bottom: 0;
+        opacity: .35;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .product-image {
+        height: 220px;
+    }
+
+    .newsletter {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+}
+
+@media(max-width: 400px) {
+    .products {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .product-image {
+        height: 180px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+premiomodderfashionhouse.com
+</div>
+
+<header>
+
+<a href="index.html" class="logo">
+<span>///premiomodder</span>nftlss.co
+</a>
+
+
+
+<div class="cart">
+BAG (<span id="cart-count">0</span>)
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<small> Born Against Ordinary    </small>
+
+<h1>
+
+<span style="color:gray">Tops &amp; Shirts</span></span>
+</h1>
+
+<p>
+Finers Collection // Expose 
+</p>
+
+
+</div>
+
+<img class="hero-image"
+src="https://i.postimg.cc/CMW5BWMT/Gemini-Generated-Image-(13).jpg"
+ width="100"/>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="intro">
+
+<p> Order the finer's collection       </p>
+
+
+
+</section>
+
+<!-- FILTERS -->
+
+
+<!-- PRODUCTS -->
+
+<section class="section" id="products">
+
+<div class="section-heading">
+<h2>Collection Tops</h2>
+</div>
+
+<div class="products">
+
+<!-- PRODUCT 1 -->
+
+<div class="product sold-out" data-category="men">
+<div class="product-image">
+<span class="tag">Available Soon</span>
+<img src="https://i.postimg.cc/QMNqwLgW/LSS-Graphic-T-Shirt-Boutique-Display.png"
+width="100" />
+</div>
+
+<h3> PremioModder |"E" Wool Letter Jersey </h3>
+<p>Black / Premium Cotton</p>
+<p>98% cotton 2% Heavyweight cotton</p>
+<p>Made in france</p>
+<button>Buy</button>
+
+
+
+
+</div>
+
+</section>
+
+<!-- BRAND -->
+
+<section class="brand">
+
+<h2>Since 2019<br>
+<span>®</span></h2>
+
+<p>
+*Premiomodderfashionhouse &amp; nftlss.co are the only sources for our clothing label. We will never email you for personal information.
+</p>
+
+<a href="nftlss.co" class="btn">BACK TO HOME →</a>
+
+</section>
+
+<!-- NEWSLETTER -->
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-content">
+
+
+<div>
+<h3>HELP</h3>
+<a href="index.html#about">Contact</a>
+<a href="index.html#about">Shipping</a>
+<a href="index.html#about">Returns</a>
+</div>
+
+<div>
+<h3>FOLLOW US</h3>
+<a href="https://www.instagram.com/collection_lss">Instagram</a>
+<a href="https://www.linkedin.com/in/apparellss/">LinkedIn</a>
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 Premio Modder Fashion House. ALL RIGHTS RESERVED.
+</div>
+
+</footer>
+
+<script>
+
+let cartCount = 0;
+
+function addToBag() {
+    cartCount++;
+    document.getElementById("cart-count").textContent = cartCount;
+}
+
+function filterProducts(category, button) {
+
+    const products = document.querySelectorAll(".product");
+
+    products.forEach(product => {
+
+        const matches =
+            category === "all" ||
+            (category === "sold" && product.classList.contains("sold-out")) ||
+            product.dataset.category === category;
+
+        product.style.display = matches ? "" : "none";
+
+    });
+
+    document.querySelectorAll(".filters button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+
+</script>
+
+</body>
+</html>
