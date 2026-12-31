@@ -1,12 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <link rel="icon" type="image/png" href="https://i.imghippo.com/files/kDjn8691xk.png">
-<title>PREMIOMODDER |nftlss.co </title>
+
+<link rel="icon" type="image/png" href="https://i.imghippo.com/files/kDjn8691xk.png">
+
+<title>PREMIOMODDER | nftlss.co</title>
 
 <style>
 * {
@@ -21,10 +21,24 @@
     --grey: #f4f4f4;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 140px;
+}
+
 body {
     font-family: Arial, sans-serif;
     color: var(--black);
     background: white;
+}
+
+/* STICKY HEADER WRAPPER */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 5000;
+    width: 100%;
 }
 
 /* ANNOUNCEMENT */
@@ -46,14 +60,17 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
+    background: white;
     border-bottom: 1px solid #eee;
 }
 
 .logo {
-    font-size: 38px;
+    font-size: 30px;
     font-weight: 900;
     font-style: italic;
-    letter-spacing: -3px;
+    letter-spacing: -2px;
+    white-space: nowrap;
 }
 
 .logo span {
@@ -62,31 +79,37 @@ header {
 
 nav {
     display: flex;
-    gap: 28px;
+    align-items: center;
+    gap: 25px;
 }
 
-nav a {
+nav a,
+.dropdown-toggle {
     text-decoration: none;
     color: black;
+    font-family: Arial, sans-serif;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 1px;
 }
 
-nav a:hover {
+nav a:hover,
+.dropdown-toggle:hover {
     color: #82c900;
 }
 
-
-/* DROPDOWN MEN & WOMEN */
+/* DROPDOWN */
 
 nav .dropdown {
     position: relative;
 }
 
-nav .dropdown > a {
+.dropdown-toggle {
     display: block;
-    padding: 10px 0;
+    padding: 12px 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
 }
 
 .dropdown-menu {
@@ -94,12 +117,18 @@ nav .dropdown > a {
     position: absolute;
     top: 100%;
     left: -15px;
-    min-width: 170px;
+    min-width: 180px;
     background: white;
     border: 1px solid #eee;
     box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-    z-index: 1000;
+    z-index: 6000;
     padding: 10px 0;
+}
+
+/* SHOW MENU WHEN CLICKED */
+
+.dropdown.is-open .dropdown-menu {
+    display: block;
 }
 
 .dropdown-menu a {
@@ -108,6 +137,7 @@ nav .dropdown > a {
     color: black;
     font-size: 11px;
     letter-spacing: 1px;
+    white-space: nowrap;
 }
 
 .dropdown-menu a:hover {
@@ -115,30 +145,10 @@ nav .dropdown > a {
     color: #82c900;
 }
 
-.dropdown:hover .dropdown-menu,
-.dropdown:focus-within .dropdown-menu {
-    display: block;
-}
-
-/* MOBILE DROPDOWN */
-@media(max-width: 750px) {
-    nav .dropdown {
-        width: 100%;
-    }
-
-    .dropdown-menu {
-        position: static;
-        box-shadow: none;
-        border: none;
-        border-left: 2px solid #a8ff00;
-        margin: 5px 0 10px 10px;
-    }
-}
-
-
 .cart {
     font-weight: bold;
     font-size: 13px;
+    white-space: nowrap;
 }
 
 /* HERO */
@@ -205,108 +215,8 @@ nav .dropdown > a {
     top: 0;
     width: 48%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
-}
-
-/* SECTION HEADINGS */
-
-.section {
-    padding: 75px 6%;
-}
-
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-}
-
-.section-heading h2 {
-    font-size: 27px;
-    font-weight: 900;
-    letter-spacing: 2px;
-}
-
-.section-heading a {
-    color: black;
-    font-size: 12px;
-    font-weight: bold;
-    text-decoration: none;
-    border-bottom: 2px solid var(--green);
-    padding-bottom: 5px;
-}
-
-/* PRODUCTS */
-
-.products {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
-.product {
-    min-width: 0;
-}
-
-.product-image {
-    background: #f1f1f1;
-    height: 300px;
-    position: relative;
-    overflow: hidden;
-}
-
-.product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: .4s;
-}
-
-.product:hover .product-image img {
-    transform: scale(1.05);
-}
-
-.tag {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: var(--green);
-    padding: 7px 10px;
-    font-size: 10px;
-    font-weight: bold;
-}
-
-.product h3 {
-    font-size: 14px;
-    margin-top: 15px;
-}
-
-.product p {
-    color: #666;
-    font-size: 13px;
-    margin: 8px 0;
-}
-
-.price {
-    font-weight: bold;
-    font-size: 14px;
-}
-
-.add-button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 12px;
-    background: white;
-    border: 1px solid black;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.add-button:hover {
-    background: var(--black);
-    color: white;
 }
 
 /* COLLECTION BANNERS */
@@ -384,62 +294,31 @@ nav .dropdown > a {
     color: #ccc;
 }
 
-/* BENEFITS */
-
-.benefits {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 40px 5%;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
-}
-
-.benefits div {
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    padding: 15px;
-}
-
-/* NEWSLETTER */
+/* NEWSLETTER / FOOTER LINKS */
 
 .newsletter {
     padding: 65px 6%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
     gap: 25px;
+    flex-wrap: wrap;
 }
 
-.newsletter h2 {
-    font-size: 25px;
-    font-weight: 900;
+.newsletter h3 {
+    font-size: 12px;
+    letter-spacing: 2px;
 }
 
-.newsletter p {
-    margin-top: 10px;
+.newsletter a {
+    display: block;
+    color: black;
+    text-decoration: none;
     font-size: 13px;
+    margin-top: 15px;
 }
 
-.newsletter form {
-    display: flex;
-    max-width: 450px;
-    width: 100%;
-}
-
-.newsletter input {
-    flex: 1;
-    min-width: 0;
-    padding: 15px;
-    border: 1px solid black;
-}
-
-.newsletter button {
-    background: var(--green);
-    border: none;
-    padding: 15px 20px;
-    font-weight: bold;
-    cursor: pointer;
+.newsletter a:hover {
+    color: #82c900;
 }
 
 /* FOOTER */
@@ -447,36 +326,11 @@ nav .dropdown > a {
 footer {
     background: var(--black);
     color: white;
-    padding: 45px 6%;
-}
-
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 30px;
-}
-
-footer a {
-    color: white;
-    text-decoration: none;
-    display: block;
-    font-size: 12px;
-    margin-top: 15px;
-}
-
-footer h3 {
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-footer .logo {
-    font-size: 38px;
+    padding: 25px 6%;
 }
 
 .copyright {
     border-top: 1px solid #444;
-    margin-top: 40px;
     padding-top: 20px;
     font-size: 11px;
     color: #aaa;
@@ -485,15 +339,49 @@ footer .logo {
 /* MOBILE */
 
 @media(max-width: 750px) {
+
     header {
         flex-wrap: wrap;
-        gap: 20px;
+        gap: 12px;
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 25px;
     }
 
     nav {
         width: 100%;
         flex-wrap: wrap;
-        gap: 15px;
+        gap: 10px 18px;
+        align-items: center;
+    }
+
+    nav a,
+    .dropdown-toggle {
+        font-size: 11px;
+    }
+
+    nav .dropdown {
+        position: relative;
+        width: auto;
+    }
+
+    /* Keep mobile dropdown floating over the page */
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 165px;
+        margin: 0;
+        border: 1px solid #eee;
+        border-left: 2px solid var(--green);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        background: white;
+    }
+
+    .cart {
+        margin-left: auto;
     }
 
     .hero {
@@ -508,32 +396,28 @@ footer .logo {
         top: auto;
         bottom: 0;
         right: 0;
-        opacity: .35;
-    }
-
-    .products {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .product-image {
-        height: 220px;
+        opacity: .5;
     }
 
     .collections {
         grid-template-columns: 1fr;
     }
 
-    .benefits {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .newsletter {
         flex-direction: column;
         align-items: flex-start;
     }
+}
 
-    .footer-content {
-        flex-direction: column;
+/* SMALL SCREENS */
+
+@media(max-width: 380px) {
+    .logo {
+        font-size: 21px;
+    }
+
+    nav {
+        gap: 10px 13px;
     }
 }
 </style>
@@ -541,87 +425,138 @@ footer .logo {
 
 <body>
 
-<div class="announcement">
-    Capsule 2027 available on Instagram 
+<!-- STICKY HEADER -->
+
+<div class="site-header">
+
+    <div class="announcement">
+        Capsule 2027 available on Instagram
+    </div>
+
+    <header>
+
+        <div class="logo">
+            <span>///premiomodder</span>nftlss.co
+        </div>
+
+        <nav>
+
+            <a href="#home">HOME</a>
+            <a href="#shop">SHOP ALL</a>
+
+            <!-- MEN DROPDOWN -->
+
+            <div class="dropdown">
+
+                <button
+                    type="button"
+                    class="dropdown-toggle"
+                    aria-expanded="false"
+                    aria-controls="men-menu">
+                    MEN ▾
+                </button>
+
+                <div class="dropdown-menu" id="men-menu">
+                    <a href="#men-shirts">SHIRTS</a>
+                    <a href="#men-pants">PANTS</a>
+                    <a href="#men-accessories">ACCESSORIES</a>
+                </div>
+
+            </div>
+
+            <!-- WOMEN DROPDOWN -->
+
+            <div class="dropdown">
+
+                <button
+                    type="button"
+                    class="dropdown-toggle"
+                    aria-expanded="false"
+                    aria-controls="women-menu">
+                    WOMEN ▾
+                </button>
+
+                <div class="dropdown-menu" id="women-menu">
+                    <a href="#women-shirts">SHIRTS</a>
+                    <a href="#women-pants">PANTS</a>
+                    <a href="#women-accessories">ACCESSORIES</a>
+                </div>
+
+            </div>
+
+            <a href="#about">ABOUT US</a>
+
+            <a href="collections-premio-modder">
+                OLDER COLLECTIONS
+            </a>
+
+        </nav>
+
+        <div class="cart">
+            BAG (<span id="cart-count">0</span>)
+        </div>
+
+    </header>
+
 </div>
-
-<header>
-    <div class="logo"><span>///premiomodder</span>nftlss.co</div>
-
-    
-    
-
-<nav>
-    <a href="#home">HOME</a>
-    <a href="#shop">SHOP ALL</a>
-
-    <!-- MEN DROPDOWN -->
-    <div class="dropdown">
-        <a href="">MEN ▾</a>
-        <div class="dropdown-menu">
-            <a href="#men-shirts">SHIRTS</a>
-            <a href="#men-pants">PANTS</a>
-            <a href="#men-accessories">ACCESSORIES</a>
-        </div>
-    </div>
-
-    <!-- WOMEN DROPDOWN -->
-    <div class="dropdown">
-        <a href="">WOMEN ▾</a>
-        <div class="dropdown-menu">
-            <a href="#women-shirts">SHIRTS</a>
-            <a href="#women-pants">PANTS</a>
-            <a href="#women-accessories">ACCESSORIES</a>
-        </div>
-    </div>
-
-    <a href="#about">ABOUT US</a>
-    <a href="collections-premio-modder">OLDER COLLECTIONS</a>
-</nav>
-
-    
-
-    <div class="cart">
-        BAG (<span id="cart-count">0</span>)
-    </div>
-</header>
 
 <!-- HERO -->
 
 <section class="hero" id="home">
 
     <div class="hero-content">
-        <small> NEW FINERS Collection | PremioModder</small>
 
-        <h1>MADE TO<br>MOVE.<br><span>BUILT TO LAST.</span></h1>
+        <small>NEW FINERS Collection | PremioModder</small>
 
-        
+        <h1>
+            MADE TO<br>
+            MOVE.<br>
+            <span>BUILT TO LAST.</span>
+        </h1>
+
     </div>
-    <img src="https://i.imghippo.com/files/FOpr4790uog.png" alt="Finers_collection__8_-removebg-preview" />
+
+    <img
+        class="hero-image"
+        src="https://i.imghippo.com/files/FOpr4790uog.png"
+        alt="Finers Collection">
 
 </section>
 
-
 <!-- SHOP BY CATEGORY -->
 
-<div class="collections" id="men">
+<div class="collections" id="shop">
 
-    <div class="collection">
-        <img src="https://i.imghippo.com/files/WcF4296as.jpeg" alt="Gemini_Generated_Image_1vgvou1vgvou1vgv" />
+    <div class="collection" id="men">
+
+        <img
+            src="https://i.imghippo.com/files/WcF4296as.jpeg"
+            alt="Men's collection">
 
         <div class="collection-text">
+
             <h2>MEN'S COLLECTION</h2>
+
             <a href="#shop">SHOP MEN →</a>
+
         </div>
+
     </div>
 
     <div class="collection" id="women">
-        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900"
-        alt="Women's collection">
+
+        <img
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900"
+            alt="Women's collection">
+
         <div class="collection-text">
+
             <h2>WOMEN'S COLLECTION</h2>
+
             <a href="#shop">SHOP WOMEN →</a>
+
         </div>
+
     </div>
 
 </div>
@@ -629,52 +564,167 @@ footer .logo {
 <!-- BRAND -->
 
 <section class="brand" id="about">
-    <h2>MORE <br><span>Premio Modder.</span></h2>
+
+    <h2>
+        MORE <br>
+        <span>Premio Modder.</span>
+    </h2>
 
     <p>
         Handle our clothing with care.
     </p>
 
-    <a href="https://premiomodderfashionhouse.com/Bins.co/bins-outfits.html        " class="btn">Bins.co →</a>
+    <a
+        href="https://premiomodderfashionhouse.com/Bins.co/bins-outfits.html"
+        class="btn">
+        Bins.co →
+    </a>
+
 </section>
 
-<!-- BENEFITS -->
-
-
-
-<!-- NEWSLETTER -->
+<!-- HELP AND SOCIAL LINKS -->
 
 <section class="newsletter">
-    
-        
 
-        <div>
-            <h3>HELP</h3>
-            <a href="#about">Contact</a>
-            <a href="#about">Shipping</a>
-            <a href="#about">Returns</a>
-        </div>
+    <div>
+        <h3>HELP</h3>
 
-        <div>
-            <h3>FOLLOW US</h3>
-            <a href="https://www.instagram.com/collection_lss">Instagram</a>
-            <a href="https://www.linkedin.com/in/apparellss/">LinkedIN</a>
-        </div>
-
+        <a href="#about">Contact</a>
+        <a href="#about">Shipping</a>
+        <a href="#about">Returns</a>
     </div>
+
+    <div>
+        <h3>FOLLOW US</h3>
+
+        <a href="https://www.instagram.com/collection_lss">
+            Instagram
+        </a>
+
+        <a href="https://www.linkedin.com/in/apparellss/">
+            LinkedIN
+        </a>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
 
     <div class="copyright">
-        © 2026 Premio Modder Fashion House . ALL RIGHTS RESERVED.
+        © 2026 Premio Modder Fashion House. ALL RIGHTS RESERVED.
     </div>
+
 </footer>
 
+<!-- JAVASCRIPT -->
+
 <script>
+
+/* CART COUNTER */
+
 let cartCount = 0;
 
 function addToBag() {
     cartCount++;
+
     document.getElementById("cart-count").textContent = cartCount;
 }
+
+
+/* CLICK-TO-OPEN DROPDOWN MENUS */
+
+const dropdowns = document.querySelectorAll(".dropdown");
+
+dropdowns.forEach(function(dropdown) {
+
+    const toggle = dropdown.querySelector(".dropdown-toggle");
+
+    toggle.addEventListener("click", function(event) {
+
+        event.stopPropagation();
+
+        const isAlreadyOpen = dropdown.classList.contains("is-open");
+
+        // Close every dropdown first
+        dropdowns.forEach(function(item) {
+            item.classList.remove("is-open");
+
+            const button = item.querySelector(".dropdown-toggle");
+            button.setAttribute("aria-expanded", "false");
+        });
+
+        // Open the clicked dropdown if it was previously closed
+        if (!isAlreadyOpen) {
+            dropdown.classList.add("is-open");
+            toggle.setAttribute("aria-expanded", "true");
+        }
+
+    });
+
+});
+
+
+/* CLOSE WHEN CLICKING OUTSIDE */
+
+document.addEventListener("click", function(event) {
+
+    if (!event.target.closest(".dropdown")) {
+
+        dropdowns.forEach(function(dropdown) {
+
+            dropdown.classList.remove("is-open");
+
+            const toggle = dropdown.querySelector(".dropdown-toggle");
+            toggle.setAttribute("aria-expanded", "false");
+
+        });
+
+    }
+
+});
+
+
+/* CLOSE WHEN PRESSING ESCAPE */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        dropdowns.forEach(function(dropdown) {
+
+            dropdown.classList.remove("is-open");
+
+            const toggle = dropdown.querySelector(".dropdown-toggle");
+            toggle.setAttribute("aria-expanded", "false");
+
+        });
+
+    }
+
+});
+
+
+/* CLOSE AFTER SELECTING A MENU LINK */
+
+document.querySelectorAll(".dropdown-menu a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        dropdowns.forEach(function(dropdown) {
+
+            dropdown.classList.remove("is-open");
+
+            const toggle = dropdown.querySelector(".dropdown-toggle");
+            toggle.setAttribute("aria-expanded", "false");
+
+        });
+
+    });
+
+});
+
 </script>
 
 </body>
