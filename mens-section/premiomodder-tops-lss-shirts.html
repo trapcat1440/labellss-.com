@@ -159,7 +159,10 @@ nav a:hover {
     top: 0;
     width: 48%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
+    padding: 18px;
+    display: block;
 }
 
 .btn {
@@ -450,17 +453,29 @@ footer a:hover {
     }
 
     .hero {
-        min-height: 550px;
-        align-items: flex-start;
-        padding-top: 50px;
+        min-height: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 50px 7% 0;
+    }
+
+    .hero-content {
+        max-width: 100%;
     }
 
     .hero-image {
-        width: 100%;
-        height: 50%;
+        position: relative;
         top: auto;
-        bottom: 0;
-        opacity: .35;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        height: auto;
+        max-height: 420px;
+        object-fit: contain;
+        object-position: center;
+        padding: 0;
+        margin: 24px auto 0;
+        opacity: 1;
     }
 
     .products {
@@ -535,8 +550,8 @@ Finers Collection // Expose
 </div>
 
 <img class="hero-image"
-src="  https://i.postimg.cc/vZx1m0Qj/Gemini-Generated-Image-(17).jpg"
- width="100"/>
+src="https://i.postimg.cc/vZx1m0Qj/Gemini-Generated-Image-(17).jpg"
+alt="Premio Modder featured clothing collection" />
 
 </section>
 
